@@ -23,7 +23,6 @@
   background-image: linear-gradient(to right, var(--color-pink) 0, var(--color-orange) 100%);
   box-shadow: 0 0 0.75rem var(--color-pink-a3);
 }
-#loading,
 #neko {
   position: fixed;
   left: 0;
@@ -1528,6 +1527,7 @@ main >.inner {
   height: 70vh;
   min-height: 25rem;
   z-index: -9;
+  overflow: hidden;
   background-color: #363636;
 }
 #imgs img {
@@ -1538,6 +1538,11 @@ main >.inner {
   left: 0;
   -o-object-fit: cover;
      object-fit: cover;
+  animation: header-drift 24s ease-in-out infinite alternate;
+}
+@keyframes header-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.10) translateX(-1%); }
 }
 #imgs::before {
   content: '';
@@ -3516,16 +3521,39 @@ main >.inner {
   height: 0.125rem;
 }
 #loading {
+  --cat-duration: 1.6s;
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 9999;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
   background-color: var(--grey-1);
+  box-shadow: 0 0.25rem 1rem var(--box-bg-shadow);
+  pointer-events: none;
+  animation: loading-indicator var(--cat-duration) ease-out forwards;
+}
+@keyframes loading-indicator {
+  75% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading {
+    display: none;
+  }
+  #imgs img {
+    animation: none;
+  }
 }
 .cat {
   position: relative;
   display: block;
   width: 15em;
   height: 100%;
-  font-size: 10px;
+  font-size: 5px;
   margin: auto;
-  animation: 2.74s linear infinite loading-cat;
+  animation: loading-cat var(--cat-duration) linear;
 }
 .cat * {
   box-sizing: content-box;
@@ -3661,24 +3689,10 @@ main >.inner {
   border-radius: 0.75em 0.75em 0 0;
 }
 .cat .body {
-  animation: 2.74s linear infinite body;
+  animation: body var(--cat-duration) linear;
 }
 .cat .foot {
-  animation: 2.74s linear infinite foot;
-}
-.cat:hover {
-  animation-play-state: paused;
-}
-.cat:hover .body,
-.cat:hover .foot {
-  animation-play-state: paused;
-}
-.cat:active {
-  animation-play-state: running;
-}
-.cat:active .body,
-.cat:active .foot {
-  animation-play-state: running;
+  animation: foot var(--cat-duration) linear;
 }
 @keyframes body {
   0% {

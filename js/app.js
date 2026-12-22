@@ -2195,6 +2195,9 @@ const domInit = function() {
 }
 
 const pjaxReload = function () {
+  const indicator = $('#loading');
+  indicator.replaceWith(indicator.cloneNode(true));
+
   pagePosition()
 
   if(sideBar.hasClass('on')) {
