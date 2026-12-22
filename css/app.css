@@ -812,10 +812,8 @@ details[open] > div,
   animation: slideUpIn 0.3s;
 }
 .slide-up-big-in,
-body.loaded #main .wrap,
 body.loaded #sidebar .panel.active,
-.cards .item.show,
-.segments > .item.show {
+.cards .item.show {
   animation: slideUpBigIn 0.5s;
 }
 .slide-right-in,
@@ -1158,8 +1156,8 @@ textarea {
 }
 @font-face {
   font-family: 'ic';
-  src: url("//at.alicdn.com/t/font_1832207_igi8uaupcus.eot");
-  src: url("//at.alicdn.com/t/font_1832207_igi8uaupcus.eot?#iefix") format('embedded-opentype'), url("//at.alicdn.com/t/font_1832207_igi8uaupcus.woff2") format('woff2'), url("//at.alicdn.com/t/font_1832207_igi8uaupcus.woff") format('woff'), url("//at.alicdn.com/t/font_1832207_igi8uaupcus.ttf") format('truetype'), url("//at.alicdn.com/t/font_1832207_igi8uaupcus.svg#ic") format('svg');
+  src: url("../assets/vendor/shoka-icons.woff2") format("woff2");
+  font-display: block;
 }
 .ic {
   font-family: "ic" !important;
@@ -1541,40 +1539,6 @@ main >.inner {
   -o-object-fit: cover;
      object-fit: cover;
 }
-#imgs .item {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0rem;
-  left: 0rem;
-  background-size: cover;
-  background-position: 50% 50%;
-  background-repeat: no-repeat;
-  opacity: 0;
-  z-index: 0;
-  animation: imageAnimation 36s linear infinite 0s;
-  -webkit-backface-visibility: hidden;
-          backface-visibility: hidden;
-  transform-style: preserve-3d;
-}
-#imgs .item:nth-child(2) {
-  animation-delay: 6s;
-}
-#imgs .item:nth-child(3) {
-  animation-delay: 12s;
-}
-#imgs .item:nth-child(4) {
-  animation-delay: 18s;
-}
-#imgs .item:nth-child(5) {
-  animation-delay: 24s;
-}
-#imgs .item:nth-child(6) {
-  animation-delay: 30s;
-}
-#imgs .item:nth-child(7) {
-  animation-delay: 36s;
-}
 #imgs::before {
   content: '';
   display: block;
@@ -1586,31 +1550,6 @@ main >.inner {
   background-color: rgba(0,0,0,0.2);
   z-index: 1;
   transition: all 0.2s ease-in-out 0s;
-}
-@keyframes imageAnimation {
-  0% {
-    opacity: 0;
-    animation-timing-function: ease-in;
-  }
-  2% {
-    opacity: 1;
-  }
-  8% {
-    opacity: 1;
-    transform: scale(1.05);
-    animation-timing-function: ease-out;
-  }
-  17% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  25% {
-    opacity: 0;
-    transform: scale(1.1);
-  }
-  100% {
-    opacity: 0;
-  }
 }
 #nav {
   position: fixed;
@@ -3084,11 +3023,6 @@ main >.inner {
   min-width: calc(50% - 2rem);
   height: 14rem;
   margin: 1rem;
-  opacity: 0;
-}
-.cards .item.show,
-.segments > .item.show {
-  opacity: 1;
 }
 @media (max-width: 767px) {
   .cards .item,

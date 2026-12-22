@@ -1,4 +1,4 @@
-var CONFIG = {"version":"0.2.5","hostname":"http://example.com","root":"/","statics":"/","favicon":{"normal":"images/favicon.ico","hidden":"images/failure.ico"},"darkmode":false,"auto_scroll":true,"js":{"valine":"gh/amehime/MiniValine@4.2.2-beta10/dist/MiniValine.min.js","chart":"npm/frappe-charts@1.5.0/dist/frappe-charts.min.iife.min.js","copy_tex":"npm/katex@0.12.0/dist/contrib/copy-tex.min.js","fancybox":"combine/npm/jquery@3.5.1/dist/jquery.min.js,npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js,npm/justifiedGallery@3.8.1/dist/js/jquery.justifiedGallery.min.js"},"css":{"valine":"css/comment.css","katex":"npm/katex@0.12.0/dist/katex.min.css","mermaid":"css/mermaid.css","fancybox":"combine/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css,npm/justifiedGallery@3.8.1/dist/css/justifiedGallery.min.css"},"loader":{"start":true,"switch":true},"search":{"appID":null,"apiKey":null,"indexName":"dabing","hits":{"per_page":10}},"valine":{"appId":null,"appKey":null,"placeholder":"ヽ(○´∀`)ﾉ♪","avatar":"mp","pageSize":10,"lang":"en","visitor":true,"NoRecordIP":false,"serverURLs":null,"powerMode":true,"tagMeta":{"visitor":"新朋友","master":"主人","friend":"小伙伴","investor":"金主粑粑"},"tagColor":{"master":"var(--color-orange)","friend":"var(--color-aqua)","investor":"var(--color-pink)"},"tagMember":{"master":null,"friend":null,"investor":null}},"quicklink":{"timeout":3000,"priority":true},"fireworks":["rgba(255,182,185,.9)","rgba(250,227,217,.9)","rgba(187,222,214,.9)","rgba(138,198,209,.9)"]};const getRndInteger = function (min, max) {
+var CONFIG = {"version":"0.2.5","hostname":"https://whitedoris.github.io","root":"/","statics":"/","favicon":{"normal":"images/favicon.ico","hidden":"images/failure.ico"},"darkmode":false,"auto_scroll":true,"js":{"valine":"gh/amehime/MiniValine@4.2.2-beta10/dist/MiniValine.min.js","chart":"npm/frappe-charts@1.5.0/dist/frappe-charts.min.iife.min.js","copy_tex":"npm/katex@0.12.0/dist/contrib/copy-tex.min.js","fancybox":"combine/npm/jquery@3.5.1/dist/jquery.min.js,npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js,npm/justifiedGallery@3.8.1/dist/js/jquery.justifiedGallery.min.js"},"css":{"valine":"css/comment.css","katex":"npm/katex@0.12.0/dist/katex.min.css","mermaid":"css/mermaid.css","fancybox":"combine/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css,npm/justifiedGallery@3.8.1/dist/css/justifiedGallery.min.css"},"search":{"appID":null,"apiKey":null,"indexName":"dabing","hits":{"per_page":10}},"valine":{"appId":null,"appKey":null,"placeholder":"ヽ(○´∀`)ﾉ♪","avatar":"mp","pageSize":10,"lang":"en","visitor":true,"NoRecordIP":false,"serverURLs":null,"powerMode":true,"tagMeta":{"visitor":"新朋友","master":"主人","friend":"小伙伴","investor":"金主粑粑"},"tagColor":{"master":"var(--color-orange)","friend":"var(--color-aqua)","investor":"var(--color-pink)"},"tagMember":{"master":null,"friend":null,"investor":null}},"fireworks":["rgba(255,182,185,.9)","rgba(250,227,217,.9)","rgba(187,222,214,.9)","rgba(138,198,209,.9)"]};const getRndInteger = function (min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
@@ -1114,7 +1114,6 @@ var originTitle, titleTime;
 const BODY = document.getElementsByTagName('body')[0];
 const HTML = document.documentElement;
 const Container = $('#container');
-const loadCat = $('#loading');
 const siteNav = $('#nav');
 const siteHeader = $('#header');
 const menuToggle = siteNav.child('.toggle');
@@ -1133,30 +1132,6 @@ const lazyload = lozad('img, [data-background-image]', {
         el.addClass('lozaded');
     }
 })
-
-const Loader = {
-  timer: null,
-  lock: false,
-  show: function() {
-    clearTimeout(this.timer);
-    document.body.removeClass('loaded');
-    loadCat.attr('style', 'display:block');
-    Loader.lock = false;
-  },
-  hide: function(sec) {
-    if(!CONFIG.loader.start)
-      sec = -1
-    this.timer = setTimeout(this.vanish, sec||3000);
-  },
-  vanish: function() {
-    if(Loader.lock)
-      return;
-    if(CONFIG.loader.start)
-      transition(loadCat, 0)
-    document.body.addClass('loaded');
-    Loader.lock = true;
-  }
-}
 
 const changeTheme = function(type) {
   var btn = $('.theme .ic')
@@ -1241,15 +1216,11 @@ const visibilityListener = function () {
       case 'hidden':
         $('[rel="icon"]').attr('href', statics + CONFIG.favicon.hidden);
         document.title = LOCAL.favicon.hide;
-        if(CONFIG.loader.switch)
-          Loader.show()
         clearTimeout(titleTime);
       break;
       case 'visible':
         $('[rel="icon"]').attr('href', statics + CONFIG.favicon.normal);
         document.title = LOCAL.favicon.show;
-        if(CONFIG.loader.switch)
-          Loader.hide(1000)
         titleTime = setTimeout(function () {
           document.title = originTitle;
         }, 2000);
@@ -2064,7 +2035,8 @@ const loadComments = function () {
 }
 
 const algoliaSearch = function(pjax) {
-  if(CONFIG.search === null)
+  if(!CONFIG.search?.appID || !CONFIG.search.apiKey ||
+     !window.instantsearch || !window.algoliasearch)
     return
 
   if(!siteSearch) {
@@ -2194,7 +2166,6 @@ const domInit = function() {
     siteNav.child('.menu').appendChild(el.cloneNode(true));
   })
 
-  loadCat.addEventListener('click', Loader.vanish);
   menuToggle.addEventListener('click', sideBarToggleHandle);
   $('.dimmer').addEventListener('click', sideBarToggleHandle);
 
@@ -2233,8 +2204,6 @@ const pjaxReload = function () {
       }); // 'transition.slideRightOut'
   }
 
-  $('#main').innerHTML = ''
-  $('#main').appendChild(loadCat.lastChild.cloneNode(true));
   pageScroll(0);
 }
 
@@ -2246,21 +2215,23 @@ const siteRefresh = function (reload) {
   vendorJs('copy_tex');
   vendorCss('mermaid');
   vendorJs('chart');
-  vendorJs('valine', function() {
-    var options = Object.assign({}, CONFIG.valine);
-    options = Object.assign(options, LOCAL.valine||{});
-    options.el = '#comments';
-    options.pathname = LOCAL.path;
-    options.pjax = pjax;
-    options.lazyload = lazyload;
+  if (CONFIG.valine.appId && CONFIG.valine.appKey && $('#comments')) {
+    vendorJs('valine', function() {
+      var options = Object.assign({}, CONFIG.valine);
+      options = Object.assign(options, LOCAL.valine||{});
+      options.el = '#comments';
+      options.pathname = LOCAL.path;
+      options.pjax = pjax;
+      options.lazyload = lazyload;
 
-    new MiniValine(options);
+      new MiniValine(options);
 
-    setTimeout(function(){
-      positionInit(1);
-      postFancybox('.v');
-    }, 1000);
-  }, window.MiniValine);
+      setTimeout(function(){
+        positionInit(1);
+        postFancybox('.v');
+      }, 1000);
+    }, window.MiniValine);
+  }
 
   if(!reload) {
     $.each('script[data-pjax]', pjaxScript);
@@ -2280,8 +2251,6 @@ const siteRefresh = function (reload) {
   tabFormat()
 
   toolPlayer.player.load(LOCAL.audio || CONFIG.audio || {})
-
-  Loader.hide()
 
   setTimeout(function(){
     positionInit()
@@ -2306,9 +2275,6 @@ const siteInit = function () {
             analytics: false,
             cacheBust: false
           })
-
-  CONFIG.quicklink.ignores = LOCAL.ignores
-  quicklink.listen(CONFIG.quicklink)
 
   visibilityListener()
   themeColorListener()
@@ -2439,14 +2405,15 @@ function animateParticules(x, y) {
 }
 
 var render = anime({
-  duration: Infinity,
+  autoplay: false,
+  duration: 3000,
   update: function() {
     ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
   }
 });
 
 document.addEventListener(tap, function(e) {
-  render.play();
+  render.restart();
   updateCoords(e);
   animateParticules(pointerX, pointerY);
 }, false);
